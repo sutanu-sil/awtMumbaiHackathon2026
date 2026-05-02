@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>fsc hackathon</label>
+    <permissionSets>force__CDPAdmin</permissionSets>
+    <permissionSets>force__CDPDataAwareSpecialistEnhancedSecurity</permissionSets>
+    <permissionSets>force__CompliantDataSharing</permissionSets>
+    <permissionSets>force__FSCAnalyticsAdmin</permissionSets>
+    <permissionSets>force__FSCComprehensive</permissionSets>
+    <permissionSets>force__FSCFoundations</permissionSets>
+    <permissionSets>force__FSCReferralScoringAccessPsl</permissionSets>
+    <permissionSets>force__FSCSales</permissionSets>
+    <permissionSets>force__FinancialServicesCloudEUOZ</permissionSets>
+    <permissionSets>force__FinancialServicesCloudExtension</permissionSets>
+    <permissionSets>force__PersonalizedFinancialEngagementAdmin</permissionSets>
+    <permissionSets>sfdcInternalInt__sfdc_a360_sfcrm_data_extract</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

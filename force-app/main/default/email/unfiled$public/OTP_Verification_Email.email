@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>OTP Verification Email</name>
+    <style>freeForm</style>
+    <subject>Your Verification Code: {!Contact.OTP_Code__c}</subject>
+    <textOnly>
+Hello {!Contact.FirstName},
+
+Your verification code is: {!Contact.OTP_Code__c}
+
+This code will expire in 10 minutes. Please do not share this code with anyone.
+
+If you didn't request this code, please ignore this email or contact our support team immediately.
+
+Best regards,
+Security Team
+    </textOnly>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

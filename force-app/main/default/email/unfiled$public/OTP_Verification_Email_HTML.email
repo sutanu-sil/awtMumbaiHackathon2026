@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>OTP Verification Email (HTML)</name>
+    <style>none</style>
+    <subject>Your Verification Code</subject>
+    <textOnly>
+Hello {!Contact.FirstName},
+
+Your verification code is: {!Contact.OTP_Code__c}
+
+This code will expire in 10 minutes. Please do not share this code with anyone.
+
+If you didn't request this code, please ignore this email or contact our support team immediately.
+
+Best regards,
+Security Team
+    </textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType> -->
+    <body><![CDATA[<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- <title>Verification Code</title> -->
+    <!--[if mso]>
+    <style type="text/css">
+        body, table, td {font-family: Arial, Helvetica, sans-serif !important;}
+    </style>
+    <![endif]-->
+    <style type="text/css">
+        /* Reset styles */
+        body {
+            margin: 0;
+            padding: 0;
+            min-width: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7fa;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        table {
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+        
+        img {
+            border: 0;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+            -ms-interpolation-mode: bicubic;
+        }
+        
+        /* Container */
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        
+        /* Content */
+        .content {
+            padding: 40px 30px;
+            background-color: #ffffff;
+        }
+        
+        .greeting {
+            font-size: 18px;
+            color: #1f2937;
+            margin: 0 0 20px 0;
+            font-weight: 500;
+        }
+        
+        .message {
+            font-size: 16px;
+            color: #4b5563;
+            margin: 0 0 30px 0;
+            line-height: 1.7;
+        }
+        
+        /* OTP Box */
+        .otp-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+        
+        .otp-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0 0 15px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .otp-code {
+            font-size: 42px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+            letter-spacing: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .otp-expiry {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+            margin: 15px 0 0 0;
+            font-weight: 500;
+        }
+        
+        /* Info Box */
+        .info-box {
+            background-color: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        
+        .info-box p {
+            margin: 0;
+            font-size: 14px;
+            color: #92400e;
+            line-height: 1.6;
+        }
+        
+        .info-icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background-color: #f59e0b;
+            color: #ffffff;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        
+        /* Security Tips */
+        .security-tips {
+            background-color: #f9fafb;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .security-tips h3 {
+            margin: 0 0 15px 0;
+            font-size: 16px;
+            color: #1f2937;
+            font-weight: 600;
+        }
+        
+        .security-tips ul {
+            margin: 0;
+            padding: 0 0 0 20px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        .security-tips li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #f9fafb;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .footer p {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        
+        .footer-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+        
+        .divider {
+            height: 1px;
+            background-color: #e5e7eb;
+            margin: 20px 0;
+        }
+        
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                width: 100% !important;
+            }
+            
+            .content {
+                padding: 30px 20px !important;
+            }
+            
+            .otp-code {
+                font-size: 36px !important;
+                letter-spacing: 6px !important;
+            }
+            
+            .header h1 {
+                font-size: 24px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+            <td style="padding: 20px 0;">
+                <table role="presentation" class="email-container" cellpadding="0" cellspacing="0" border="0" align="center" style="margin: 0 auto;">
+                    <!-- Header -->
+                    <tr>
+                        <td class="header">
+                            <h1>🔐 Verification Required</h1>
+                        </td>
+                    </tr>
+                    
+                    <!-- Content -->
+                    <tr>
+                        <td class="content">
+                            <p class="greeting">Hello {!Contact.FirstName},</p>
+                            
+                            <p class="message">
+                                We received a request to verify your identity. Please use the following one-time password (OTP) to complete your verification:
+                            </p>
+                            
+                            <!-- OTP Box -->
+                            <div class="otp-container">
+                                <p class="otp-label">Your Verification Code</p>
+                                <p class="otp-code">{!Contact.OTP_Code__c}</p>
+                                <p class="otp-expiry">⏱️ Expires in 10 minutes</p>
+                            </div>
+                            
+                            <!-- Warning Box -->
+                            <div class="info-box">
+                                <p>
+                                    <span class="info-icon">!</span>
+                                    <strong>Important:</strong> Never share this code with anyone, including our support team. We will never ask for your verification code.
+                                </p>
+                            </div>
+                            
+                            <p class="message">
+                                If you didn't request this verification code, please ignore this email or contact our support team immediately to secure your account.
+                            </p>
+                            
+                            <!-- Security Tips -->
+                            <div class="security-tips">
+                                <h3>🛡️ Security Tips</h3>
+                                <ul>
+                                    <li>This code is valid for 10 minutes only</li>
+                                    <li>Use this code only on our official website or app</li>
+                                    <li>Be cautious of phishing attempts</li>
+                                    <li>Report suspicious activity immediately</li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Footer -->
+                    <tr>
+                        <td class="footer">
+                            <p>
+                                <strong>Need Help?</strong><br>
+                                Contact our support team at <a href="mailto:support@example.com" class="footer-link">support@example.com</a>
+                            </p>
+                            
+                            <div class="divider"></div>
+                            
+                            <p style="font-size: 12px; color: #9ca3af;">
+                                This is an automated message. Please do not reply to this email.<br>
+                                © 2026 Your Company. All rights reserved.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html></body>
+</EmailTemplate>
