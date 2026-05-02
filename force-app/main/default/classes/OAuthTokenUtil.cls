@@ -1,20 +1,20 @@
 public class OAuthTokenUtil {
     public static String getAccessToken() {
         // Replace with your actual values or retrieve from Named Credential/Custom Setting
-        String clientId = '<CLIENT_ID>';
-        String clientSecret = '<CLIENT_SECRET>';
-        String username = '<USERNAME>';
-        String password = '<PASSWORD>';
+        // String clientId = '<CLIENT_ID>';
+        // String clientSecret = '<CLIENT_SECRET>';
+        // String username = '<USERNAME>';
+        // String password = '<PASSWORD>';
 
         HttpRequest req = new HttpRequest();
         req.setEndpoint('https://login.salesforce.com/services/oauth2/token');
         req.setMethod('POST');
         req.setHeader('Content-Type', 'application/x-www-form-urlencoded');
         String body = 'grant_type=password'
-            + '&client_id=' + EncodingUtil.urlEncode(clientId, 'UTF-8')
-            + '&client_secret=' + EncodingUtil.urlEncode(clientSecret, 'UTF-8')
-            + '&username=' + EncodingUtil.urlEncode(username, 'UTF-8')
-            + '&password=' + EncodingUtil.urlEncode(password, 'UTF-8');
+            + '&client_id=' + EncodingUtil.urlEncode('<clientId>', 'UTF-8')
+            + '&client_secret=' + EncodingUtil.urlEncode('<clientSecret>', 'UTF-8')
+            + '&username=' + EncodingUtil.urlEncode('<username>', 'UTF-8')
+            + '&password=' + EncodingUtil.urlEncode('<password>', 'UTF-8');
         req.setBody(body);
 
         Http http = new Http();
