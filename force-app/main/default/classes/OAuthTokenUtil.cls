@@ -1,10 +1,10 @@
 public class OAuthTokenUtil {
     public static String getAccessToken() {
         // Replace with your actual values or retrieve from Named Credential/Custom Setting
-        String clientId = '3MVG9JJwBBbcN47JHqS50OTzSwegf2T6xDz7BVOugMKivFCftqz8feE5CwjT._g_OC3Jm6mQevUMlxHfyv8qj';
-        String clientSecret = 'E505F4510A3382B40440DA968F834FFD40C0DCFA79AC8D620C9368D9DD2F419F';
-        String username = 'documentagent@ai.hackathon26';
-        String password = 'docagent';
+        String clientId = '<CLIENT_ID>';
+        String clientSecret = '<CLIENT_SECRET>';
+        String username = '<USERNAME>';
+        String password = '<PASSWORD>';
 
         HttpRequest req = new HttpRequest();
         req.setEndpoint('https://login.salesforce.com/services/oauth2/token');
