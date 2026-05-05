@@ -4,9 +4,7 @@
     <name>Default Queue Agentforce Contact Center</name>
     <queueMembers>
         <users>
-            <user>dhanvanth_boppana@persistent.com.hack26</user>
             <user>epic.ebecf14ab702@orgfarm.salesforce.com</user>
-            <user>roshni_sharma_fsc@persistent.com</user>
             <user>sutanusil06@gmail.com.hackathon26</user>
         </users>
     </queueMembers>
